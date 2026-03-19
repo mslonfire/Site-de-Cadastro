@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Usuário</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #333;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+
+        main {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+           
+        }
+
+        .formrow .form-group {
+            flex: 1;
+        }
+
+        .checkbox-group,
+        .radio-group {
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        .checkbox-group label,
+        .radio-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: normal;
+        }
+        
+        button {
+            width: 100%;
+            background-color: #007bff;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Sistema de Cadastro de Usuários</h1>
+        <p>Preencha o formulário abaixo para cadastrar um novo usuário.</p>
+    </header>
+    <main>
+        <h2>Cadastro de usuário</h2>
+        
+        <form action="#" method="post">
+            <!- - Informações Pessoais -->
+            <div class="form-group">
+                <label for="nome">Nome Completo</label>
+                <input type="text" id="nome" name="nome" required>
+            </div>
+
+            <!- - Informações de Contato -->
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <!- - Senha -->
+            <div class="form-group">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" name="senha" required minlength 6>
+            </div>
+
+            <!- - Data de Nascimento e Idade -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="data_nascimento">Data de Nascimento</label>
+                    <input type="date" id="data_nascimento" name="data_nascimento" required>
+                </div>
+                <div class="form-group">
+                    <label for="idade">Idade</label>
+                    <input type="number" id="idade" name="idade" required>
+                </div>
+            </div>
+
+            <!- - Checkbox -->
+            <div class="form-group">
+                <label>Interesses</label>
+                <div class="checkbox-group">
+                    <label>
+                        <input type="checkbox" name="interesses" value="web"> Desenvolvimento Web
+                    </label>
+                    <label>
+                        <input type="checkbox" name="interesses" value="esportes"> Esportes
+                    </label>
+                    <label>
+                        <input type="checkbox" name="interesses" value="jogos"> Jogos
+                    </label>
+                    <label>
+                        <input type="checkbox" name="interesses" value="musica"> Música
+                    </label>
+                </div>
+            </div>
+
+            <!- - Select -->
+            <div class="form-group">
+                <label for="curso">Curso</label>
+                <select id="curso" name="curso" required>
+                    <option value="">Selecione um curso</option>
+                    <option value="ads">Análise e Desenvolvimento de Sistemas</option>
+                    <option value="si">Sistemas de Informação</option>
+                    <option value="cc">Ciência da Computação</option>
+                </select>
+            </div>
+
+            <!- - Radio -->
+            <div class="form-group">
+                <label>Turno</label>
+                <div class="radio-group">
+                    <label>
+                        <input type="radio" name="turno" value="manha"> Manhã
+                    </label>
+                    <label>
+                        <input type="radio" name="turno" value="tarde"> Tarde
+                    </label>
+                    <label>
+                        <input type="radio" name="turno" value="noite"> Noite
+                    </label>
+                </div>
+            </div>
+
+            <!- - Textarea -->
+            <div class="form-group">
+                <label for="observacoes">Observações</label>
+                <textarea id="observacoes" name="observacoes" rows="4" required></textarea>
+            </div>
+
+            <button type="submit">Cadastrar</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Sistema de Cadastro de Usuários. Todos os direitos reservados.</p>
+        <p> Desenvolvido por <a href="https://github.com/mslonfire" target="_blank">Misael Santos</a></p>
+    </footer>
+
+</body>
+</html>
